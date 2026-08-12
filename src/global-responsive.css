@@ -1,0 +1,246 @@
+/* ParentGenius responsive layer
+   The existing screens use a mix of Tailwind and inline styles.
+   These rules provide a safe responsive baseline while pages are gradually
+   migrated to Tailwind utility classes. */
+
+/* Base safety */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+/* Prevent fixed-width content from escaping the viewport */
+@media screen and (max-width: 1100px) {
+  [style*="width: 600px"],
+  [style*="width: 500px"],
+  [style*="width: 450px"],
+  [style*="width: 420px"],
+  [style*="width: 400px"],
+  [style*="width: 380px"],
+  [style*="width: 360px"],
+  [style*="width: 350px"],
+  [style*="width: 340px"],
+  [style*="width: 320px"] {
+    width: min(100%, 600px) !important;
+    max-width: 100% !important;
+  }
+
+  /* Four-column cards become two columns */
+  [style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Three-column cards become two columns */
+  [style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Tablet */
+@media screen and (max-width: 900px) {
+  /* Large horizontal sections can wrap rather than overflow */
+  [style*="display: flex"][style*="justify-content: space-between"] {
+    flex-wrap: wrap;
+  }
+
+  /* Common 2-column layouts */
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Reduce large page gutters */
+  [style*="padding: 50px"],
+  [style*="padding: 50px 20px 60px 20px"],
+  [style*="padding: 48px 20px 24px 20px"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+  }
+
+  /* Responsive typography */
+  h1 {
+    font-size: clamp(1.7rem, 7vw, 2.25rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 5.5vw, 1.8rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  h3 {
+    line-height: 1.25 !important;
+  }
+
+  /* Stack all major card grids */
+  .responsive-cards-grid,
+  [style*="grid-template-columns: repeat(4"],
+  [style*="grid-template-columns: repeat(3"],
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns: 30% 70%"],
+  [style*="grid-template-columns: 35% 65%"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Fixed content widths become fluid */
+  [style*="width: 600px"],
+  [style*="width: 500px"],
+  [style*="width: 450px"],
+  [style*="width: 420px"],
+  [style*="width: 400px"],
+  [style*="width: 380px"],
+  [style*="width: 360px"],
+  [style*="width: 350px"],
+  [style*="width: 340px"],
+  [style*="width: 320px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Common fixed-width percentage columns */
+  [style*="width: 40%"],
+  [style*="width: 35%"],
+  [style*="width: 30%"],
+  [style*="width: 25%"] {
+    width: 100% !important;
+  }
+
+  /* Common desktop flex rows */
+  [style*="display: flex"][style*="justify-content: space-between"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+
+  /* Don't force small action groups to full width */
+  [style*="display: flex"][style*="align-items: center"] {
+    min-width: 0;
+  }
+
+  /* Flexible horizontal action groups */
+  [style*="display: flex"][style*="justify-content: center"] {
+    flex-wrap: wrap !important;
+  }
+
+  /* Page gutters */
+  [style*="padding: 60px"],
+  [style*="padding: 50px"],
+  [style*="padding: 40px"],
+  [style*="padding: 32px 20px"],
+  [style*="padding: 48px 20px 24px 20px"],
+  [style*="padding: 50px 20px 60px 20px"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Large vertical padding is reduced on phones */
+  [style*="padding: 50px 20px 60px 20px"] {
+    padding-top: 32px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Form rows */
+  form[style*="display: flex"] {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+
+  form[style*="display: flex"] input,
+  form[style*="display: flex"] textarea,
+  form[style*="display: flex"] select {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Tables stay inside the viewport */
+  table {
+    min-width: 600px;
+  }
+
+  /* Let table containers scroll horizontally */
+  [style*="overflow-x: auto"] {
+    max-width: 100% !important;
+  }
+
+  /* Modals/cards with large horizontal padding */
+  [style*="padding: 24px 40px"],
+  [style*="padding: 20px 40px"],
+  [style*="padding: 30px 40px"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Buttons don't become clipped */
+  button,
+  a {
+    max-width: 100%;
+  }
+
+  /* Long text should wrap */
+  p,
+  span,
+  div {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Very small phones */
+@media screen and (max-width: 420px) {
+  [style*="gap: 32px"],
+  [style*="gap: 30px"],
+  [style*="gap: 28px"] {
+    gap: 16px !important;
+  }
+
+  [style*="padding: 24px"],
+  [style*="padding: 20px"] {
+    padding: 16px !important;
+  }
+
+  /* Newsletter/footer rows */
+  form[style*="max-width: 380px"] {
+    flex-direction: column !important;
+  }
+
+  form[style*="max-width: 380px"] button {
+    width: 100% !important;
+  }
+}
